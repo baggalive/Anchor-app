@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anchor — Daily Sadhana</title>
+<meta name="theme-color" content="#14171F">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anchor">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14171F;
+    --bg-raised:#1B1F2A;
+    --sand:#F2E8D5;
+    --sand-dim:#A9A496;
+    --saffron:#E8954B;
+    --sage:#7A8B6F;
+    --rose:#C97064;
+    --hairline: rgba(242,232,213,0.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{background:#14171F !important;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--sand) !important; font-family:'Inter',sans-serif; overscroll-behavior-y:none;}
+  body{
+    background: var(--bg) !important;
+    padding-bottom: 48px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  ::selection{background:var(--saffron); color:#14171F;}
+
+  header{
+    padding: env(safe-area-inset-top,20px) 20px 18px;
+    position: sticky; top:0; z-index:10;
+    background: linear-gradient(180deg, var(--bg) 70%, rgba(20,23,31,0));
+    backdrop-filter: blur(6px);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--saffron); margin:0 0 6px;
+  }
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:30px; line-height:1.05;
+    margin:0 0 4px; letter-spacing:-0.01em;
+  }
+  .clock{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--sand-dim);
+    margin-top:4px;
+  }
+
+  .now-card{
+    margin: 4px 20px 22px;
+    padding: 18px 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(232,149,75,0.14), rgba(232,149,75,0.03));
+    border: 1px solid rgba(232,149,75,0.30);
+    position: relative;
+    overflow: hidden;
+  }
+  .now-card .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.14em;
+    text-transform: uppercase; color: var(--saffron); display:flex; align-items:center; gap:7px;
+  }
+  .pulse{
+    width:7px; height:7px; border-radius:50%; background:var(--saffron);
+    box-shadow:0 0 0 0 rgba(232,149,75,0.6);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(232,149,75,0.5);}
+    70%{box-shadow:0 0 0 10px rgba(232,149,75,0);}
+    100%{box-shadow:0 0 0 0 rgba(232,149,75,0);}
+  }
+  .now-card .title{font-family:'Fraunces',serif; font-size:23px; font-weight:600; margin:8px 0 6px;}
+  .now-card .purpose{font-size:13.5px; color:var(--sand-dim); line-height:1.45; margin-bottom:10px;}
+  .now-card .steps{font-size:13.5px; line-height:1.6; color:var(--sand); white-space:pre-line; margin-bottom:14px;}
+  .now-card .timerange{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--saffron);}
+
+  .check-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:13px; border-radius:12px; border:none;
+    background: var(--saffron); color:#14171F; font-weight:600; font-size:14.5px;
+    font-family:'Inter',sans-serif; cursor:pointer;
+  }
+  .check-btn.done{background:var(--sage); color:#0F1410;}
+
+  .stats-row{
+    display:flex; gap:10px; margin: 0 20px 22px;
+  }
+  .stat{
+    flex:1; background:var(--bg-raised); border:1px solid var(--hairline);
+    border-radius:14px; padding:13px 14px;
+  }
+  .stat .num{font-family:'Fraunces',serif; font-size:24px; font-weight:600; color:var(--sand);}
+  .stat .lbl{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sand-dim); margin-top:2px;}
+
+  .section-label{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--sand-dim); margin: 26px 20px 12px;
+  }
+
+  .timeline{ margin: 0 20px; position:relative; }
+  .timeline::before{
+    content:''; position:absolute; left:13px; top:6px; bottom:6px; width:1px;
+    background: linear-gradient(180deg, var(--saffron), rgba(242,232,213,0.08));
+  }
+  .block{
+    display:flex; gap:14px; padding: 13px 0; position:relative; cursor:pointer;
+  }
+  .dot-col{ width:26px; flex-shrink:0; display:flex; justify-content:center; padding-top:3px;}
+  .dot{
+    width:11px; height:11px; border-radius:50%; background:var(--bg-raised);
+    border:1.5px solid var(--hairline); z-index:1; transition: all .2s;
+  }
+  .block.anchor .dot{border-color:var(--saffron);}
+  .block.done .dot{background:var(--sage); border-color:var(--sage);}
+  .block.current .dot{background:var(--saffron); border-color:var(--saffron); width:13px; height:13px;}
+  .block-body{flex:1; padding-bottom:2px; border-bottom:1px solid var(--hairline);}
+  .block:last-child .block-body{border-bottom:none;}
+  .block-time{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--sand-dim);}
+  .block.anchor .block-time{color:var(--saffron);}
+  .block-title{font-size:14.5px; font-weight:600; margin-top:2px; color:var(--sand);}
+  .block.done .block-title{color:var(--sand-dim); text-decoration: line-through; text-decoration-color: var(--sage); text-decoration-thickness:1.5px;}
+  .block-purpose{font-size:12px; color:var(--sand-dim); margin-top:2px; line-height:1.4;}
+  .anchor-flag{font-size:9px; font-family:'JetBrains Mono',monospace; color:var(--saffron); letter-spacing:0.08em; text-transform:uppercase; margin-top:3px;}
+
+  .footer-note{
+    margin: 30px 20px 0; padding: 16px; border-radius:14px;
+    background: var(--bg-raised); border:1px solid var(--hairline);
+    font-size:12.5px; color:var(--sand-dim); line-height:1.5;
+  }
+  .footer-note b{color:var(--saffron); font-weight:600;}
+
+  .notif-bar{
+    margin: 0 20px 18px; padding:12px 14px; border-radius:12px;
+    background: rgba(122,139,111,0.10); border:1px solid rgba(122,139,111,0.30);
+    font-size:12.5px; color:var(--sand-dim); display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  .notif-bar button{
+    background:var(--sage); color:#0F1410; border:none; border-radius:8px;
+    font-size:12px; font-weight:600; padding:7px 12px; cursor:pointer; white-space:nowrap;
+    font-family:'Inter',sans-serif;
+  }
+  .reset-link{
+    display:block; text-align:center; margin: 30px 0 10px; font-size:12px;
+    color: var(--sand-dim); text-decoration:underline; cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow" id="dateLabel">—</div>
+  <h1>Anchor</h1>
+  <div class="clock" id="clockLine">—</div>
+</header>
+
+<div id="notifBar"></div>
+
+<div class="now-card" id="nowCard"></div>
+
+<div class="stats-row">
+  <div class="stat"><div class="num" id="streakNum">0</div><div class="lbl">Day Streak</div></div>
+  <div class="stat"><div class="num" id="todayPct">0%</div><div class="lbl">Today</div></div>
+  <div class="stat"><div class="num" id="anchorStat">—</div><div class="lbl">Anchors</div></div>
+</div>
+
+<div class="section-label">Today's Track</div>
+<div class="timeline" id="timeline"></div>
+
+<div class="footer-note">
+  <b>The Golden Anchor Rule:</b> if you slip on a block, don't discard the day — return to the track. Guard <b>10:00 PM</b> and <b>5:30 AM</b> above everything else.
+</div>
+
+<span class="reset-link" id="resetLink">Reset today's checklist</span>
+
+<script>
+const SCHEDULE = [
+  {id:'wake', start:'05:30', end:'05:30', title:'Wake Up', purpose:'Breaking Tamas (morning inertia) right away.', steps:'Roll straight out of bed. Shut off the alarm across the room. Avoid notifications/email.', anchor:true},
+  {id:'hygiene', start:'05:30', end:'06:00', title:'Hygiene & Loo Break', purpose:'Shatkarma (cleansing): evacuates toxins, empties the colon.', steps:'1. Warm water\n2. Brush + tongue scrape\n3. Full elimination\n4. Cold water on face'},
+  {id:'bath', start:'06:00', end:'06:15', title:'The Morning Bath', purpose:'Snanam (purification): re-energizes the nervous system.', steps:'Cool or lukewarm shower. Avoid hot water — it relaxes you back toward sleep.'},
+  {id:'pranayama', start:'06:15', end:'06:35', title:'Pranayama & Kriya', purpose:'Oxygenates cells, balances brain hemispheres, clears Nadis.', steps:'10 min Kapalabhati (active cleansing breath)\n10 min Anulom Vilom (balancing breath)'},
+  {id:'meditation', start:'06:35', end:'07:00', title:'Meditation & Prayer', purpose:'Dharana/Dhyana — anchors mental peace before the outer world.', steps:'Sit in silence. Focus on breath or personal prayer. Spine erect.'},
+  {id:'exercise', start:'07:00', end:'07:30', title:'Stretching & Exercise', purpose:'Asana focus — circulates blood, opens joints, builds stamina.', steps:'Gentle stretching, joint rotations (Sukshma Vyayama), or brisk workout.'},
+  {id:'buffer', start:'07:30', end:'07:50', title:'Digestive Buffer & Prep', purpose:'Lets blood return from muscles to stomach to stoke Agni.', steps:'Rest quietly. Prepare breakfast or clothes. Do not eat yet.'},
+  {id:'breakfast', start:'07:50', end:'08:30', title:'Breakfast', purpose:'Clean, stable fuel — no mid-morning crash.', steps:'Sattvic meal (oatmeal, fruit, nuts). Eat slowly, no screens.'},
+  {id:'dress', start:'08:30', end:'09:00', title:'Dress Up & Groom', purpose:'Transition from personal practice to external identity.', steps:'Shave, style hair, dress fully. Pack your bag.'},
+  {id:'commute', start:'09:00', end:'10:00', title:'Commute / Buffer', purpose:'Stress-free transition window — arrive early.', steps:'Travel to training center. Music or podcast to protect mental state.'},
+  {id:'training1', start:'10:00', end:'13:00', title:'Migration Training', purpose:'Karma Yoga — dedicating uninterrupted focus to the task.', steps:'Focus intensely. Take notes. Absorb actively.'},
+  {id:'lunch', start:'13:00', end:'13:30', title:'Lunch Break', purpose:'Light meal keeps blood from pooling in the stomach.', steps:'Light, well-balanced meal during your break.'},
+  {id:'training2', start:'13:30', end:'15:00', title:'Migration Training (cont.)', purpose:'Karma Yoga — sustained focus through the afternoon.', steps:'Continue coursework and lectures.'},
+  {id:'uber', start:'15:00', end:'19:00', title:'Uber Work', purpose:'Active engagement — calm under traffic stress is yoga in action.', steps:'Log into the app. Drive mindfully. Kindness and calm presence with riders.'},
+  {id:'transition', start:'19:00', end:'19:30', title:'Home Transition & Reset', purpose:'The environmental boundary — washing away the road\'s chaotic energy.', steps:'Wash face, hands, feet with cool water immediately. Change out of work clothes.'},
+  {id:'dinner', start:'19:30', end:'20:00', title:'Dinner', purpose:'Time to finish digesting before lying down.', steps:'Simple, warm, digestible — cooked vegetables, rice, or light soup.'},
+  {id:'walk', start:'20:00', end:'20:30', title:'Vajrasana Walk', purpose:'Optimizes digestion, lowers post-meal blood sugar, clears work thoughts.', steps:'Slow, leisurely stroll. Gentle pace.'},
+  {id:'personal', start:'20:30', end:'21:30', title:'Personal Time', purpose:'Decompressing naturally, without artificial stimulation.', steps:'Family time, a physical book, or tidy your space.'},
+  {id:'digitalfast', start:'21:30', end:'22:00', title:'Digital Fast & Brain Dump', purpose:'Lets sleep hormones rise; journaling clears late-night anxiety.', steps:'1. All screens off\n2. 3-min brain dump in a notebook\n3. Dim bedroom lights'},
+  {id:'sleep', start:'22:00', end:'22:00', title:'Sleep', purpose:'Recharging deeply for an effortless 5:30 AM wake-up.', steps:'Lights off. 4-7-8 breathing, 5 rounds. Drift off.', anchor:true},
+];
+
+function toMinutes(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+function fmt(t){
+  const [h,m]=t.split(':').map(Number);
+  const ampm = h>=12?'PM':'AM';
+  let h12 = h%12; if(h12===0) h12=12;
+  return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function loadDay(key){
+  try{ return JSON.parse(localStorage.getItem('anchor_'+key)) || {}; }catch(e){ return {}; }
+}
+function saveDay(key, data){ localStorage.setItem('anchor_'+key, JSON.stringify(data)); }
+
+function getCurrentBlock(nowMin){
+  // handles the overnight sleep block (22:00 -> 05:30 next day)
+  for(let i=0;i<SCHEDULE.length;i++){
+    const b = SCHEDULE[i];
+    let s = toMinutes(b.start), e = toMinutes(b.end);
+    if(b.id==='sleep'){ if(nowMin>=s || nowMin < toMinutes('05:30')) return b; continue; }
+    if(b.id==='wake'){ continue; } // instant marker, skip as "current"
+    if(e<=s) e+=24*60;
+    if(nowMin>=s && nowMin<e) return b;
+  }
+  return SCHEDULE.find(b=>b.id==='training1');
+}
+
+let dayData = loadDay(todayKey());
+
+function render(){
+  const now = new Date();
+  const nowMin = now.getHours()*60+now.getMinutes();
+  document.getElementById('dateLabel').textContent = now.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+  document.getElementById('clockLine').textContent = now.toLocaleTimeString(undefined,{hour:'numeric', minute:'2-digit'});
+
+  const current = getCurrentBlock(nowMin);
+  const isDone = !!dayData[current.id];
+  document.getElementById('nowCard').innerHTML = `
+    <div class="tag"><span class="pulse"></span>Right Now</div>
+    <div class="title">${current.title}</div>
+    <div class="timerange">${fmt(current.start)} ${current.end!==current.start ? '– '+fmt(current.end) : ''}</div>
+    <div class="purpose" style="margin-top:8px;">${current.purpose}</div>
+    <div class="steps">${current.steps}</div>
+    <button class="check-btn ${isDone?'done':''}" id="checkBtn">${isDone ? '✓ Marked Done' : 'Mark as Done'}</button>
+  `;
+  document.getElementById('checkBtn').onclick = ()=>{
+    dayData[current.id] = !dayData[current.id];
+    saveDay(todayKey(), dayData);
+    render();
+  };
+
+  // timeline
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = SCHEDULE.map(b=>{
+    const done = !!dayData[b.id];
+    const cur = b.id===current.id;
+    return `<div class="block ${b.anchor?'anchor':''} ${done?'done':''} ${cur?'current':''}" data-id="${b.id}">
+      <div class="dot-col"><div class="dot"></div></div>
+      <div class="block-body">
+        <div class="block-time">${fmt(b.start)}${b.end!==b.start ? ' – '+fmt(b.end) : ''}</div>
+        <div class="block-title">${b.title}</div>
+        <div class="block-purpose">${b.purpose}</div>
+        ${b.anchor ? '<div class="anchor-flag">Golden Anchor</div>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+  tl.querySelectorAll('.block').forEach(el=>{
+    el.onclick = ()=>{
+      const id = el.dataset.id;
+      dayData[id] = !dayData[id];
+      saveDay(todayKey(), dayData);
+      render();
+    };
+  });
+
+  // stats
+  const total = SCHEDULE.length;
+  const doneCount = Object.values(dayData).filter(Boolean).length;
+  document.getElementById('todayPct').textContent = Math.round((doneCount/total)*100)+'%';
+
+  const anchors = SCHEDULE.filter(b=>b.anchor);
+  const anchorsDone = anchors.filter(a=>dayData[a.id]).length;
+  document.getElementById('anchorStat').textContent = anchorsDone+'/'+anchors.length;
+
+  document.getElementById('streakNum').textContent = computeStreak();
+}
+
+function computeStreak(){
+  let streak = 0;
+  let d = new Date();
+  // count today only if it already has meaningful progress, then walk backward
+  for(let i=0;i<365;i++){
+    const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const data = loadDay(key);
+    const doneCount = Object.values(data).filter(Boolean).length;
+    const pct = doneCount/SCHEDULE.length;
+    if(i===0){
+      if(pct < 0.6) { d.setDate(d.getDate()-1); continue; } // today doesn't break streak if still in progress
+    } else {
+      if(pct < 0.6) break;
+    }
+    if(pct>=0.6) streak++;
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+document.getElementById('resetLink').onclick = ()=>{
+  if(confirm('Reset today\'s checklist?')){
+    dayData = {};
+    saveDay(todayKey(), dayData);
+    render();
+  }
+};
+
+// ---- Notifications (best effort; works while app is open/foregrounded, and
+// for installed PWAs on iOS 16.4+ via the registered service worker) ----
+function renderNotifBar(){
+  const bar = document.getElementById('notifBar');
+  if(!('Notification' in window)){ bar.innerHTML=''; return; }
+  if(Notification.permission === 'granted'){
+    bar.innerHTML = `<div class="notif-bar"><span>🔔 Reminders are on. You'll be nudged at each transition.</span></div>`;
+    return;
+  }
+  bar.innerHTML = `<div class="notif-bar"><span>Turn on reminders for each time block?</span><button id="enableNotif">Enable</button></div>`;
+  document.getElementById('enableNotif').onclick = async ()=>{
+    const perm = await Notification.requestPermission();
+    renderNotifBar();
+    if(perm==='granted') scheduleTodayNotifications();
+  };
+}
+
+let scheduledTimers = [];
+function scheduleTodayNotifications(){
+  scheduledTimers.forEach(t=>clearTimeout(t));
+  scheduledTimers = [];
+  if(Notification.permission!=='granted') return;
+  const now = new Date();
+  SCHEDULE.forEach(b=>{
+    const [h,m] = b.start.split(':').map(Number);
+    const fireTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+    if(fireTime <= now) return; // already passed today
+    const ms = fireTime - now;
+    if(ms > 24*60*60*1000) return;
+    const t = setTimeout(()=>{
+      try{
+        new Notification(b.title, { body: b.purpose, tag: b.id });
+      }catch(e){}
+    }, ms);
+    scheduledTimers.push(t);
+  });
+}
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+}
+
+renderNotifBar();
+if('Notification' in window && Notification.permission==='granted') scheduleTodayNotifications();
+
+render();
+setInterval(render, 30000);
+</script>
+</body>
+</html>
